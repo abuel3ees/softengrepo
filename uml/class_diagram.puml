@@ -1,0 +1,33 @@
+@startuml
+class Patient {
+  - int patientID
+  - String medicalHistory
+  + register()
+  + viewReports()
+}
+
+class Doctor {
+  - int doctorID
+  - String specialization
+  + writePrescription()
+  + updateHistory()
+}
+
+class Appointment {
+  - int appointmentID
+  - DateTime date
+  - String status
+  + schedule()
+  + cancel()
+}
+
+class MedicalRecord {
+  - int recordID
+  - String diagnosis
+  - String medications
+}
+
+Patient "1" -- "*" Appointment : schedules
+Doctor "1" -- "*" Appointment : attends
+Patient "1" -- "1" MedicalRecord : owns
+@enduml

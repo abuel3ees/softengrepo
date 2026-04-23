@@ -1,0 +1,20 @@
+@startuml
+skinparam rectangle {
+    BackgroundColor<<container>> #438DD5
+    FontColor<<container>> #FFFFFF
+    BackgroundColor<<person>> #08427B
+    FontColor<<person>> #FFFFFF
+}
+
+rectangle "Patient" <<person>> as patient
+
+package "Hospital Management System" {
+    rectangle "Web Application\n[React]" <<container>> as webapp
+    rectangle "API Application\n[Laravel]" <<container>> as api
+    rectangle "Database\n[PostgreSQL]" <<container>> as db
+}
+
+patient --> webapp : Uses
+webapp --> api : Calls [JSON/HTTPS]
+api --> db : Reads/Writes [SQL]
+@enduml

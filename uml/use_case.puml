@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+actor Patient
+actor Doctor
+actor Admin
+
+rectangle "Hospital Management System" {
+  usecase "Register Account" as UC1
+  usecase "Book Appointment" as UC2
+  usecase "View Medical History" as UC3
+  usecase "Write Prescription" as UC4
+  usecase "Manage Staff" as UC5
+  usecase "Generate Billing" as UC6
+}
+
+Patient --> UC1
+Patient --> UC2
+Patient --> UC3
+Doctor --> UC3
+Doctor --> UC4
+Admin --> UC5
+Admin --> UC6
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+|Patient|
+start
+:Submit Registration Form;
+|System|
+:Validate Data;
+if (Data Valid?) then (yes)
+  :Create Account;
+  :Send Confirmation Email;
+|Patient|
+  :Confirm Email;
+  stop
+else (no)
+|System|
+  :Show Error;
+|Patient|
+  :Retry;
+  detach
+endif
+@enduml

@@ -1,0 +1,15 @@
+@startuml
+participant "React Frontend" as UI
+participant "Laravel API" as API
+participant "Auth Middleware" as Auth
+participant "AppointmentController" as Ctrl
+database "PostgreSQL" as DB
+
+UI -> API : POST /appointments (data)
+API -> Auth : Validate Token
+Auth -> API : Token Valid
+API -> Ctrl : store(request)
+Ctrl -> DB : INSERT INTO appointments
+DB -> Ctrl : Success
+Ctrl -> UI : 201 Created (JSON)
+@enduml

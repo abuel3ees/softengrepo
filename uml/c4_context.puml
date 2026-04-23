@@ -1,0 +1,23 @@
+@startuml
+!define RECTANGLE class
+
+skinparam rectangle {
+    BackgroundColor<<person>> #08427B
+    FontColor<<person>> #FFFFFF
+    BackgroundColor<<system>> #1168BD
+    FontColor<<system>> #FFFFFF
+    BackgroundColor<<external>> #999999
+    FontColor<<external>> #FFFFFF
+}
+
+rectangle "Patient\n<person>" <<person>> as patient
+rectangle "Doctor\n<person>" <<person>> as doctor
+rectangle "Hospital Management System\n<system>" <<system>> as hms
+rectangle "Payment Gateway\n<external system>" <<external>> as payment
+rectangle "Insurance API\n<external system>" <<external>> as insurance
+
+patient --> hms : Books appointments\n& views reports
+doctor --> hms : Enters diagnoses\n& prescriptions
+hms --> payment : Processes billing
+hms --> insurance : Validates claims
+@enduml
